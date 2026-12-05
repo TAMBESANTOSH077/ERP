@@ -1,0 +1,183 @@
+/* ============================================================
+   ERP Platform — Design Tokens (v2)
+   Single source of truth for color, type, spacing, radii, elevation.
+   Theme switch = data-theme on <html>. Density = data-density.
+
+   Palette concept: "ledger" — a deep book-keeping green as the
+   primary action color, a green-ink sidebar, cool paper neutrals,
+   and saffron reserved for focus markers (active nav, hot leads).
+   ============================================================ */
+
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../vendor/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('../vendor/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('../vendor/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('../vendor/fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Brand ---------- */
+  --brand-primary: #0B6B55;
+  --brand-primary-hover: #08584A;
+  --brand-primary-soft: #E3F1EC;
+  --brand-primary-ink: #064636;
+  --brand-accent: #D9891A;          /* saffron — markers only */
+  --brand-accent-soft: #FBF0DF;
+
+  /* ---------- Surfaces ---------- */
+  --bg: #F2F4F1;
+  --surface: #FFFFFF;
+  --surface-alt: #F6F7F5;
+  --surface-hover: #EFF3F0;
+  --surface-sunken: #ECEFEB;
+  --border: #E0E5DF;
+  --border-strong: #C6CEC6;
+
+  /* ---------- Text ---------- */
+  --text: #17201C;
+  --text-muted: #56645D;
+  --text-faint: #87938D;
+  --text-inverse: #FFFFFF;
+
+  /* ---------- Sidebar (green ink) ---------- */
+  --nav-bg: #0F2620;
+  --nav-bg-2: #13302A;
+  --nav-border: rgba(255,255,255,0.07);
+  --nav-text: #A9BEB5;
+  --nav-text-strong: #F4F8F6;
+  --nav-faint: #6F8A80;
+  --nav-hover: rgba(255,255,255,0.06);
+  --nav-active: rgba(255,255,255,0.11);
+
+  /* ---------- Status palette (reserved; always paired with icon+label) ---------- */
+  --critical: #C2362F;  --critical-bg: #FCEDEC;
+  --warning:  #C0600D;  --warning-bg:  #FDF0E4;
+  --attention:#9A6B05;  --attention-bg:#FAF3E0;
+  --info:     #2F6DB5;  --info-bg:     #EAF1FA;
+  --success:  #187A4A;  --success-bg:  #E7F4EC;
+  --neutral:  #56645D;  --neutral-bg:  #EEF1EE;
+
+  /* ---------- Chart palette (validated: dataviz validator, 4 slots) ---------- */
+  --chart-1: #00876A;   /* teal  */
+  --chart-2: #2F6DB5;   /* blue  */
+  --chart-3: #D9891A;   /* saffron — <3:1 on white: always labelled */
+  --chart-4: #A0469A;   /* plum  */
+  --chart-muted: #C6CEC6;
+  --chart-grid: #EDF0EC;
+  /* legacy aliases used by older pages */
+  --chart-5: #C2362F;
+  --chart-6: #187A4A;
+
+  /* ---------- Typography ---------- */
+  --font-ui: 'IBM Plex Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'IBM Plex Sans', 'Segoe UI', sans-serif; /* IDs use tabular figures, not a code face */
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 36px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* ---------- Radii (hierarchy: control < card < sheet) ---------- */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 9999px;
+
+  /* ---------- Elevation — only floating layers get shadow ---------- */
+  --shadow-xs: 0 1px 0 rgba(23, 32, 28, 0.04);
+  --shadow-sm: 0 1px 2px rgba(23, 32, 28, 0.06);
+  --shadow-md: 0 6px 16px -4px rgba(23, 32, 28, 0.12), 0 2px 4px rgba(23, 32, 28, 0.04);
+  --shadow-lg: 0 18px 40px -12px rgba(23, 32, 28, 0.25), 0 4px 10px rgba(23, 32, 28, 0.06);
+  --shadow-xl: 0 28px 64px -16px rgba(23, 32, 28, 0.35);
+
+  /* ---------- Layout ---------- */
+  --sidebar-w: 252px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --content-max: 1560px;
+
+  /* ---------- Density ---------- */
+  --row-h: 44px;
+  --cell-py: 10px;
+
+  /* ---------- Motion ---------- */
+  --t-fast: 120ms ease;
+  --t-base: 180ms ease;
+  --t-slow: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Z-index ---------- */
+  --z-sidebar: 40;
+  --z-topbar: 50;
+  --z-popover: 65;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-primary: #1E8E70;
+  --brand-primary-hover: #25A381;
+  --brand-primary-soft: #13342C;
+  --brand-primary-ink: #7FD6BA;
+  --brand-accent: #E39B36;
+  --brand-accent-soft: #3A2A12;
+
+  --bg: #0D1311;
+  --surface: #141C19;
+  --surface-alt: #18221E;
+  --surface-hover: #1D2925;
+  --surface-sunken: #101715;
+  --border: #26322D;
+  --border-strong: #37463F;
+
+  --text: #E6ECE9;
+  --text-muted: #9AA9A2;
+  --text-faint: #6C7B74;
+  --text-inverse: #0D1311;
+
+  --nav-bg: #09100E;
+  --nav-bg-2: #0E1815;
+
+  --critical: #EF6B63;  --critical-bg: #3A1614;
+  --warning:  #F08F45;  --warning-bg:  #3A2010;
+  --attention:#E0B341;  --attention-bg:#352A0E;
+  --info:     #6FA3E6;  --info-bg:     #142640;
+  --success:  #4CC487;  --success-bg:  #0F2D1F;
+  --neutral:  #9AA9A2;  --neutral-bg:  #1D2724;
+
+  --chart-1: #1FAB88;
+  --chart-2: #5A93DC;
+  --chart-3: #D08A26;
+  --chart-4: #C66FBB;
+  --chart-muted: #3A4842;
+  --chart-grid: #202B27;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 44px -12px rgba(0, 0, 0, 0.7);
+  --shadow-xl: 0 28px 64px -16px rgba(0, 0, 0, 0.8);
+}
+
+[data-density="compact"] { --row-h: 34px; --cell-py: 6px; }
+[data-density="comfortable"] { --row-h: 44px; --cell-py: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-base: 0ms; --t-slow: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

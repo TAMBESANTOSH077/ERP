@@ -1,0 +1,12 @@
+{
+  "name": "ERP Platform — AI-Powered Modular ERP",
+  "short_name": "ERP",
+  "description": "AI-native ERP for Finance, Operations, and People",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F2F4F1",
+  "theme_color": "#0F2620",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

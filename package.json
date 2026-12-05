@@ -1,0 +1,15 @@
+{
+  "name": "erp-platform-frontend",
+  "version": "2.2.0",
+  "private": true,
+  "description": "ERP Platform — runnable frontend demo (vanilla HTML/CSS/JS, no build step)",
+  "scripts": {
+    "start": "npx --yes http-server . -p 8000 -c-1 -o",
+    "test": "node tests/smoke.mjs",
+    "test:routes": "node tests/route-audit.cjs http://localhost:8000 test-results/routes tests/routes.json",
+    "test:e2e": "node tests/e2e.cjs http://localhost:8000 test-results/e2e"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}
